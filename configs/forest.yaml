@@ -14,3 +14,9 @@ warning_threshold: 0.5
 runs_dir: runs
 registry_dir: registry
 reports_dir: reports
+
+# Model comparison settings.
+repeat_seed_1: 42
+repeat_seed_2: 123
+repeat_seed_3: 2026
+tie_tolerance: 0.01

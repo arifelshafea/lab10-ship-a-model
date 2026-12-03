@@ -29,6 +29,12 @@ class Config:
     reports_dir: str = "reports"
     split_seed: int | None = None
 
+    # Settings for validation model comparison.
+    repeat_seed_1: int = 42
+    repeat_seed_2: int = 123
+    repeat_seed_3: int = 2026
+    tie_tolerance: float = 0.01
+
     # Validate every setting when the configuration is created.
     def __post_init__(self) -> None:
         if type(self.seed) is not int or not 0 <= self.seed < 2**32:
@@ -61,17 +67,52 @@ class Config:
         ):
             raise ValueError("warning_threshold must be between 0 and 1, exclusive.")
 
+        # Validate the output directory settings.
         for name in ("runs_dir", "registry_dir", "reports_dir"):
             value = getattr(self, name)
+
             if not isinstance(value, str) or not value.strip():
                 raise ValueError(f"{name} must be a non-empty string.")
+
+        # Validate the three seeds used for model comparison.
+        for name in (
+            "repeat_seed_1",
+            "repeat_seed_2",
+            "repeat_seed_3",
+        ):
+            value = getattr(self, name)
+
+            if type(value) is not int or not 0 <= value < 2**32:
+                raise ValueError(f"{name} must be an integer from 0 to 4294967295.")
+
+        # Require three distinct model comparison seeds.
+        if len(set(self.repeat_seeds)) != 3:
+            raise ValueError("The three repeat seeds must be distinct.")
+
+        # Validate the practical tie tolerance.
+        if (
+            type(self.tie_tolerance) not in (int, float)
+            or not math.isfinite(self.tie_tolerance)
+            or not 0 < self.tie_tolerance < 1
+        ):
+            raise ValueError("tie_tolerance must be between 0 and 1, exclusive.")
 
     # Use the main seed unless a separate split seed is supplied.
     @property
     def effective_split_seed(self) -> int:
         if self.split_seed is None:
             return self.seed
+
         return self.split_seed
+
+    # Return the three configured model comparison seeds.
+    @property
+    def repeat_seeds(self) -> tuple[int, int, int]:
+        return (
+            self.repeat_seed_1,
+            self.repeat_seed_2,
+            self.repeat_seed_3,
+        )
 
 
 # Reject settings that do not belong to the Config dataclass.
@@ -106,6 +147,7 @@ def read_yaml(path: str | Path) -> dict[str, Any]:
         raise ValueError(f"Configuration file {path} must contain a mapping.")
 
     check_unknown_settings(settings, str(path))
+
     return settings
 
 
@@ -126,10 +168,17 @@ def read_environment() -> dict[str, Any]:
                 "split_seed",
                 "forest_n_estimators",
                 "forest_max_depth",
+                "repeat_seed_1",
+                "repeat_seed_2",
+                "repeat_seed_3",
             ):
                 settings[key] = int(value)
 
-            elif key in ("logistic_c", "warning_threshold"):
+            elif key in (
+                "logistic_c",
+                "warning_threshold",
+                "tie_tolerance",
+            ):
                 settings[key] = float(value)
 
             else:
@@ -141,6 +190,7 @@ def read_environment() -> dict[str, Any]:
             ) from error
 
     check_unknown_settings(settings, "environment variables")
+
     return settings
 
 
