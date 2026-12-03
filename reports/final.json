@@ -1,0 +1,83 @@
+{
+  "selected_candidate": "logistic_c_1.0",
+  "selection_metric": "f1",
+  "selection_reason": "Candidates within the practical F1 tolerance were treated as effectively tied. The simpler model was preferred.",
+  "effectively_tied_candidates": [
+    "forest_depth_10",
+    "logistic_c_1.0"
+  ],
+  "settings": {
+    "seed": 42,
+    "model_type": "logistic_regression",
+    "logistic_c": 1.0,
+    "forest_n_estimators": 100,
+    "forest_max_depth": 5,
+    "warning_threshold": 0.5,
+    "runs_dir": "runs",
+    "registry_dir": "registry",
+    "reports_dir": "reports",
+    "split_seed": 42,
+    "repeat_seed_1": 42,
+    "repeat_seed_2": 123,
+    "repeat_seed_3": 2026,
+    "tie_tolerance": 0.01
+  },
+  "data_fingerprint": "61eede01bdad3283dde63c830fcb820ae67275867e707d6b9f9df2f24e89e4d0",
+  "git_commit": "56bed356f12ea04f6c6e14f32d28ed96564cbe02",
+  "data_sizes": {
+    "train": 3600,
+    "validation": 1200,
+    "test": 1200
+  },
+  "baseline_validation_metrics": {
+    "accuracy": 0.7483333333333333,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "average_precision": 0.25166666666666665,
+    "tn": 898,
+    "fp": 0,
+    "fn": 302,
+    "tp": 0
+  },
+  "selected_validation_metrics": {
+    "accuracy": 0.8358333333333333,
+    "precision": 0.7042801556420234,
+    "recall": 0.5993377483443708,
+    "f1": 0.6475849731663685,
+    "roc_auc": 0.8926274723815986,
+    "average_precision": 0.7617852185690938,
+    "tn": 822,
+    "fp": 76,
+    "fn": 121,
+    "tp": 181
+  },
+  "seed_comparison": {
+    "candidate": "logistic_c_1.0",
+    "model_type": "logistic_regression",
+    "logistic_c": 1.0,
+    "forest_max_depth": 5,
+    "forest_n_estimators": 100,
+    "f1_seed_42": 0.6475849731663685,
+    "f1_seed_123": 0.6475849731663685,
+    "f1_seed_2026": 0.6475849731663685,
+    "mean_f1": 0.6475849731663685,
+    "min_f1": 0.6475849731663685,
+    "max_f1": 0.6475849731663685,
+    "f1_range": 0.0
+  },
+  "test_metrics": {
+    "accuracy": 0.855,
+    "precision": 0.7622950819672131,
+    "recall": 0.6158940397350994,
+    "f1": 0.6813186813186813,
+    "roc_auc": 0.9147553798728595,
+    "average_precision": 0.8020484891680021,
+    "tn": 840,
+    "fp": 58,
+    "fn": 116,
+    "tp": 186
+  },
+  "test_evaluation_count": 1
+}
