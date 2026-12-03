@@ -212,8 +212,15 @@ def save_json(
 
 
 # Run the full validation comparison without scoring the test set.
-def run_comparison(config: Config) -> dict[str, Any]:
-    config, prepared = prepare_experiment(config)
+def run_comparison(
+    config: Config,
+    prepared: DataSplit | None = None,
+) -> dict[str, Any]:
+    # Reuse the existing partition when running the complete workflow.
+    if prepared is None:
+        config, prepared = prepare_experiment(config)
+    else:
+        config = replace(config, split_seed=config.effective_split_seed)
 
     tracker = RunTracker(config.runs_dir)
 
@@ -305,7 +312,9 @@ def run_comparison(config: Config) -> dict[str, Any]:
 
 
 # Create the command-line argument parser.
-def build_parser() -> argparse.ArgumentParser:
+def build_parser(
+    commands: tuple[str, ...] = ("sweep", "compare"),
+) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Run stationwatch model experiments.",
         allow_abbrev=False,
@@ -313,7 +322,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     parser.add_argument(
         "command",
-        choices=["sweep", "compare"],
+        choices=list(commands),
         help="Experiment command to execute.",
     )
 

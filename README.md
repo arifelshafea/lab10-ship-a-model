@@ -36,6 +36,11 @@ stationwatch package in editable mode.
 
 ### Run the validation sweep
 
+The sweep and comparison commands below write to the configured
+reports directory. To preserve the committed reports, use the
+complete reproduction command with separate output directories
+or run these commands in a disposable clone.
+
 ```bash
 python -m stationwatch.cli sweep --config configs/base.yaml
 ```
@@ -64,6 +69,14 @@ python -m stationwatch.ship reproduce \
 ```
 
 Use new output directories for a subsequent reproduction.
+
+The complete reproduction workflow creates the stratified data
+split once and reuses the same partition for validation, model
+selection and final evaluation.
+
+Exact numerical reproducibility has been verified for all
+validation metrics, three-seed comparison results, final test
+metrics and the training data fingerprint.
 
 ### Run the application
 
@@ -429,6 +442,8 @@ The automated test suite covers:
 - Experiment logging and best-run selection.
 - Three-seed comparison and effective tie handling.
 - Final evaluation safeguards.
+- Single-split reproduction, reuse of the existing partition,
+  protection of final reports and shipping CLI commands.
 - Versioned saving without overwriting.
 - Loading named and latest model versions.
 - Damaged model file rejection before deserialization.
@@ -447,10 +462,9 @@ Run:
 python -m pytest
 ```
 
-Development verification result: **215 passing test cases**.
+Development verification result: **220 passing test cases**.
 
-Ruff formatting and lint checks also passed for `src/` and
-`tests/`.
+Ruff formatting and lint checks passed for the entire repository.
 
 ## Limitations
 
