@@ -1,0 +1,15 @@
+# Base configuration for logistic regression.
+seed: 42
+split_seed: 42
+
+# Model settings.
+model_type: logistic_regression
+logistic_c: 1.0
+
+# Warning decision threshold.
+warning_threshold: 0.5
+
+# Output directories.
+runs_dir: runs
+registry_dir: registry
+reports_dir: reports

@@ -1,0 +1,16 @@
+# Configuration for random forest.
+seed: 42
+split_seed: 42
+
+# Model settings.
+model_type: random_forest
+forest_n_estimators: 100
+forest_max_depth: 5
+
+# Warning decision threshold.
+warning_threshold: 0.5
+
+# Output directories.
+runs_dir: runs
+registry_dir: registry
+reports_dir: reports
