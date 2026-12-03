@@ -488,3 +488,7 @@ Ruff formatting and lint checks passed for the entire repository.
 Stationwatch should support human operational decisions rather
 than automatically dispatching restocking vehicles. Real-world
 validation is necessary before production use.
+
+**AI Usage Statement**
+
+I used ChatGPT (OpenAI) as an AI assistance tool throughout this lab to help understand the assignment requirements, review Python code, troubleshoot errors, and prepare documentation. I followed the implementation step by step, executed the code, reviewed the outputs, tested the application, and verified the reproducibility of the results. I take responsibility for the final submitted work.
