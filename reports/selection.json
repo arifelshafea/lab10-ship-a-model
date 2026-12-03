@@ -1,0 +1,48 @@
+{
+  "selection_metric": "f1",
+  "tie_tolerance": 0.01,
+  "repeat_seeds": [
+    42,
+    123,
+    2026
+  ],
+  "highest_mean_f1": 0.6531717256751457,
+  "effectively_tied_candidates": [
+    "forest_depth_10",
+    "logistic_c_1.0"
+  ],
+  "selected_candidate": "logistic_c_1.0",
+  "selected_settings": {
+    "seed": 42,
+    "model_type": "logistic_regression",
+    "logistic_c": 1.0,
+    "forest_n_estimators": 100,
+    "forest_max_depth": 5,
+    "warning_threshold": 0.5,
+    "runs_dir": "runs",
+    "registry_dir": "registry",
+    "reports_dir": "reports",
+    "split_seed": 42,
+    "repeat_seed_1": 42,
+    "repeat_seed_2": 123,
+    "repeat_seed_3": 2026,
+    "tie_tolerance": 0.01
+  },
+  "selected_seed_summary": {
+    "candidate": "logistic_c_1.0",
+    "model_type": "logistic_regression",
+    "logistic_c": 1.0,
+    "forest_max_depth": 5,
+    "forest_n_estimators": 100,
+    "f1_seed_42": 0.6475849731663685,
+    "f1_seed_123": 0.6475849731663685,
+    "f1_seed_2026": 0.6475849731663685,
+    "mean_f1": 0.6475849731663685,
+    "min_f1": 0.6475849731663685,
+    "max_f1": 0.6475849731663685,
+    "f1_range": 0.0
+  },
+  "selection_reason": "Candidates within the practical F1 tolerance were treated as effectively tied. The simpler model was preferred.",
+  "test_set_evaluated": false,
+  "data_fingerprint": "61eede01bdad3283dde63c830fcb820ae67275867e707d6b9f9df2f24e89e4d0"
+}
