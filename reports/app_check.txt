@@ -1,0 +1,140 @@
+
+STATIONWATCH APPLICATION VERIFICATION
+====================================
+
+Model version: v0002
+Model type: Logistic regression
+Warning threshold: 0.50
+Application framework: Gradio
+Local URL: http://127.0.0.1:7860
+
+1. APPLICATION STARTUP
+----------------------
+
+Command:
+MODEL_ROOT=registry MODEL_VERSION=v0002 python -m stationwatch.serve
+
+Actual terminal output:
+Stationwatch starting with model version v0002 on port 7860.
+* Running on local URL:  http://0.0.0.0:7860
+* To create a public link, set `share=True` in `launch()`.
+
+Result: PASS
+
+
+2. VALID PREDICTION
+-------------------
+
+Input values:
+hour = 8
+weekday = 0
+temp_c = 18.0
+rain_mm = 0.0
+capacity = 23
+bikes_now = 3
+event_nearby = 1
+minutes_since_restock = 480
+
+Actual application output:
+
+Probability of running empty
+96.69%
+
+Operational recommendation
+WARNING: Prioritize this station for possible restocking.
+
+Warning threshold: 50%
+Model version: v0002
+
+Result: PASS
+
+The application returned a valid probability and the correct
+warning because the probability exceeded the saved threshold.
+
+
+3. OUT-OF-RANGE INPUT
+---------------------
+
+Input:
+hour = 25
+All other inputs unchanged.
+
+Actual application output:
+
+Probability of running empty
+Prediction unavailable
+
+Operational recommendation
+Input error: hour must be between 5 and 22.
+
+Result: PASS
+
+The application rejected the impossible hour and did not
+generate a prediction.
+
+
+4. MISSING INPUT
+----------------
+
+Input:
+hour = 8
+bikes_now = empty
+All other inputs unchanged.
+
+Actual application output:
+
+Probability of running empty
+Prediction unavailable
+
+Operational recommendation
+Input error: bikes_now is required.
+
+Result: PASS
+
+The application rejected the missing required input and did
+not generate a prediction.
+
+
+5. NONEXISTENT MODEL VERSION
+----------------------------
+
+Command:
+MODEL_ROOT=registry MODEL_VERSION=v9999 python -m stationwatch.serve
+
+Actual terminal output:
+Startup error: Model version 'v9999' not found. Available versions: v0001, v0002.
+
+Result: PASS
+
+The application refused to start, named the requested missing
+version and listed the available model versions. No Python
+traceback was displayed.
+
+
+6. AUTOMATED VERIFICATION
+-------------------------
+
+Ruff format check: PASS
+Ruff lint check: PASS
+Scope: src/ and tests/
+
+Pytest:
+215 passed in 22.88s
+
+
+FINAL VERIFICATION SUMMARY
+--------------------------
+
+Application startup: PASS
+Correct model version loaded: PASS
+Valid prediction: PASS
+Operational recommendation: PASS
+Out-of-range input rejection: PASS
+Missing input rejection: PASS
+Nonexistent model version rejection: PASS
+
+Overall result: PASS
+
+All five live application scenarios were completed successfully.
+The application used the saved model without retraining or
+repeating the official held-out test evaluation.
