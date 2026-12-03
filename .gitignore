@@ -1,0 +1,27 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Package build artifacts
+*.egg-info/
+build/
+dist/
+
+# Local environment settings and secrets
+.env
+
+# Local experiment logs
+runs/
+
+# macOS system files
+.DS_Store
+
+# VS Code local settings
+.vscode/
